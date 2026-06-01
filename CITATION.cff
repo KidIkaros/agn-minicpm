@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it as below."
+title: "AGN for MiniCPM5-1B — Artificial Glial Network"
+version: 0.1.0
+date-released: 2026-06-01
+license: MIT
+
+authors:
+  - given-names: Mo
+    family-names: Ilkhani
+    orcid: "https://orcid.org/0000-0000-0000-0000"
+
+preferred-citation:
+  type: article
+  title: "Hierarchical Correlation Reconstruction: A Framework for Local Learning Beyond Backpropagation"
+  authors:
+    - given-names: Mo
+      family-names: Ilkhani
+  year: 2024
+  journal: "arXiv"
+  doi: "10.48550/arXiv.2405.05097"
+  url: "https://arxiv.org/abs/2405.05097"
+
+references:
+  - type: software
+    title: "HCR Neuron — PyTorch Implementation"
+    year: 2024
+    url: "https://github.com/mo/hcr-neuron"
+
+keywords:
+  - "artificial glial network"
+  - "large language models"
+  - "pattern suppression"
+  - "HCR neurons"
+  - "MiniCPM"
+  - "deep learning"

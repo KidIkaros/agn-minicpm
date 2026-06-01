@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agn-minicpm"
+version = "0.1.0"
+description = "Artificial Glial Network (AGN) — a biology-inspired secondary network that manages, modulates, and suppresses behavioral patterns in LLMs"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+
+dependencies = [
+    "torch>=2.1",
+    "transformers>=4.36",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7",
+    "pytest-cov>=4",
+]
+viz = [
+    "numpy>=1.24",
+]
+
+[project.urls]
+Homepage = "https://github.com/mo/agn-minicpm"
+
+[project.scripts]
+agn = "agn_minicpm.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agn_minicpm*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

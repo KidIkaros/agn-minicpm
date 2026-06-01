@@ -1,0 +1,61 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          pip install pytest-timeout
+
+      - name: Lint with ruff
+        continue-on-error: true
+        run: |
+          pip install ruff
+          ruff check agn_minicpm/ --output-format=github --ignore=E501,F403,F405
+
+      - name: Typecheck with pyright
+        continue-on-error: true
+        run: |
+          pip install pyright
+          pyright agn_minicpm/ --level warning 2>&1 || true
+
+      - name: Test with pytest
+        run: |
+          python -m pytest tests/ -v --tb=short --timeout=120 2>&1
+
+      - name: Verify package imports
+        run: |
+          python -c "
+          from agn_minicpm import *
+          print(f'Package v{__version__} loads OK')
+          print(f'Device: {auto_detect_device()}')
+          print(f'GPU: {gpu_info()[\"gpu_name\"]}')
+          from agn_minicpm.cli import main
+          print('CLI entry point OK')
+          "
