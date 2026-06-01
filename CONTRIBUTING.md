@@ -9,7 +9,17 @@ git clone https://github.com/KidIkaros/agn-minicpm
 cd agn-minicpm
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e ".[dev]"
+make install
+```
+
+### Common tasks
+
+```bash
+make test          # run all tests
+make lint          # ruff check
+make typecheck     # pyright (informational)
+make test-coverage # test with coverage report
+make clean         # remove build artifacts
 ```
 
 ## Development Workflow
