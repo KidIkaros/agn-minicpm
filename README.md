@@ -246,6 +246,10 @@ pytest tests/ --cov=agn_minicpm -q
 pytest tests/test_components.py -q
 ```
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on development workflow, code style, testing, and PR process.
+
 ## License
 
 MIT
